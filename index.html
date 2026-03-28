@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Stack Explorer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Agent Stack Explorer</h1>
+      <p>
+        Compare ownership across planning, memory, tool use, observability, evals,
+        security, deployment, and human-in-the-loop controls.
+      </p>
+      <div class="meta-row">
+        <span id="lastChecked"></span>
+        <a href="#architectures">Jump to starter architectures</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel controls">
+        <div class="control-block">
+          <label for="searchInput">Search products</label>
+          <input id="searchInput" type="text" placeholder="LangGraph, CrewAI, MCP..." />
+        </div>
+        <div class="control-block">
+          <label for="categoryFilter">Category</label>
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+        <div class="control-block">
+          <label>Layer filter</label>
+          <div id="layerFilters" class="layer-filters"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-header">
+          <h2>Ownership Matrix</h2>
+          <button id="resetFilters" class="ghost">Reset filters</button>
+        </div>
+        <div class="table-wrap">
+          <table id="matrixTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Products</h2>
+        <div id="productsGrid" class="products-grid"></div>
+      </section>
+
+      <section id="architectures" class="panel">
+        <div class="section-header">
+          <h2>Copy-Paste Starter Architectures</h2>
+          <button id="copyArchitecture" class="primary">Copy current architecture</button>
+        </div>
+        <div class="arch-tabs">
+          <button class="arch-tab active" data-arch="research">Research Agent</button>
+          <button class="arch-tab" data-arch="coding">Coding Agent</button>
+          <button class="arch-tab" data-arch="ops">Ops Agent</button>
+        </div>
+        <pre id="architectureCode"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>Sources</h2>
+        <p class="muted">
+          Links point to official docs and changelog/release pages used to build this
+          snapshot.
+        </p>
+        <ul id="sourceList" class="source-list"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built as a static site for quick sharing and deployment.</p>
+    </footer>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
